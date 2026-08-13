@@ -1,9 +1,6 @@
-import express , { Request, Response } from "express";
-import dotenv from "dotenv";
-import authRoutes from './routes/auth.routes';
-
-
-dotenv.config();
+import "dotenv/config";
+import express, { Request, Response } from "express";
+import router from './routes/auth.routes';
 
 const app = express();
 
@@ -11,13 +8,13 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
 
-app.get('/teste', (req: Request, res: Response)=>{
+app.get('/teste', (req: Request, res: Response) => {
 
-    res.json({status: 'ok'});
+    res.json({ status: 'ok' });
 });
 
-app.use("/auth", authRoutes);
+app.use("/auth", router);
 
-app.listen(PORT, ()=>{
+app.listen(PORT, () => {
     console.log(`Servidor Online ${PORT}`);
 });
